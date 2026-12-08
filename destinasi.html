@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- Metadata, judul halaman, ikon situs, dan aset tampilan eksternal. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Jelajahi destinasi wisata di Kota Solo bersama Jelajah Solo.">
+  <meta name="keywords"
+    content="Solo, Surakarta, Wisata Solo, Kuliner Solo, Keraton Surakarta, Mangkunegaran, Batik Laweyan, The Spirit of Java">
+  <meta name="theme-color" content="#fbf9f4">
+  <title>Destinasi Wisata &mdash; Jelajah Solo</title>
+  <link rel="icon" type="image/png" href="assets/images/logowayang.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigasi utama menghubungkan halaman HTML terpisah. -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Jelajah Solo">
+        <div class="logo-wayang">
+          <img src="assets/images/logowayang.png" alt="Logo Wayang Jelajah Solo">
+        </div>
+        <div class="brand-text">
+          <h1>JELAJAH SOLO</h1>
+          <span>The Spirit of Java</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="destinasi.html" class="nav-link active" aria-current="page">Destinasi</a></li>
+          <li><a href="kuliner.html" class="nav-link">Kuliner</a></li>
+          <li><a href="penginapan.html" class="nav-link">Penginapan</a></li>
+          <li><a href="budaya.html" class="nav-link">Budaya</a></li>
+          <li><a href="transportasi.html" class="nav-link">Transportasi</a></li>
+          <li><a href="itinerary.html" class="nav-link">Itinerary</a></li>
+          <li><a href="galeri.html" class="nav-link">Galeri</a></li>
+          <li><a href="rekomendasi.html" class="nav-link">Rekomendasi</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="audioToggleBtn" class="audio-toggle-btn" title="Putar Musik Latar Gamelan Solo"
+          aria-label="Putar Audio Gamelan">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
+          </svg>
+        </button>
+
+        <button class="mobile-toggle" aria-label="Buka Menu Navigasi" aria-controls="navLinks" aria-expanded="false">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten utama halaman Destinasi Wisata. -->
+  <main>
+    <section class="section page-content" id="destinasi">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag">Pariwisata Surakarta</div>
+          <h2 class="section-title">Destinasi <span class="gold-gradient-text">Wisata Terpopuler</span></h2>
+          <p class="section-desc">
+            Dari kemegahan istana kerajaan abad ke-18, ruang seni modern, hingga keasrian taman kota bersejarah. Temukan
+            tujuan favorit Anda.
+          </p>
+        </div>
+
+        <div class="filter-search-wrapper">
+          <div class="search-input-box">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="destinationSearch" class="search-field"
+              placeholder="Cari nama destinasi wisata (contoh: Keraton, Balekambang, Safari)...">
+          </div>
+
+          <div class="category-tabs">
+            <button class="filter-chip active" data-category="semua">Semua Kategori</button>
+            <button class="filter-chip" data-category="sejarah">Sejarah & Keraton</button>
+            <button class="filter-chip" data-category="alam">Taman & Alam</button>
+            <button class="filter-chip" data-category="belanja">Belanja & Budaya</button>
+            <button class="filter-chip" data-category="modern">Modern & Seni</button>
+          </div>
+
+          <div id="searchResultsInfo" class="search-results-info"></div>
+        </div>
+
+        <div class="cards-grid" id="destinationsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Informasi proyek, tautan navigasi, sumber resmi, dan kontak darurat. -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="brand-logo">
+            <div class="logo-wayang" title="Logo Wayang Gunungan Surakarta">
+              <img src="assets/images/logowayang.png" alt="Logo Wayang Jelajah Solo">
+            </div>
+            <div class="brand-text">
+              <h2 style="font-size: 1.35rem;">JELAJAH SOLO</h2>
+              <span>The Spirit of Java</span>
+            </div>
+          </div>
+          <p>
+            Portal informasi edukasi pariwisata, kebudayaan, kuliner, dan sejarah Kota Surakarta Hadiningrat. Menyatukan
+            nilai tradisi adiluhung dengan kemudahan informasi modern.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn"
+              title="Instagram" aria-label="Instagram">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube"
+              aria-label="YouTube">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+              </svg>
+            </a>
+            <a href="https://maps.google.com/?q=Kota+Surakarta" target="_blank" rel="noopener noreferrer"
+              class="social-btn" title="Google Maps" aria-label="Google Maps">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                <circle cx="12" cy="9" r="2.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigasi Halaman</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Beranda Utama</a></li>
+            <li><a href="destinasi.html">Destinasi Wisata</a></li>
+            <li><a href="kuliner.html">Wisata Kuliner</a></li>
+            <li><a href="penginapan.html">Penginapan & Hotel</a></li>
+            <li><a href="budaya.html">Sejarah & Filosofi Batik</a></li>
+            <li><a href="transportasi.html">Transportasi Solo</a></li>
+            <li><a href="itinerary.html">Panduan Itinerary</a></li>
+            <li><a href="galeri.html">Galeri Multimedia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Tautan Resmi</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://surakarta.go.id" target="_blank" rel="noopener noreferrer">Pemerintah Kota Solo ↗</a></li>
+            <li><a href="https://pariwisatasolo.surakarta.go.id" target="_blank" rel="noopener noreferrer">Dinas Pariwisata Solo ↗</a></li>
+            <li><a href="https://mangkunegaran.com" target="_blank" rel="noopener noreferrer">Pura Mangkunegaran ↗</a></li>
+            <li><a href="https://kai.id" target="_blank" rel="noopener noreferrer">Pemesanan Tiket KAI ↗</a></li>
+            <li><a href="https://temanbus.com" target="_blank" rel="noopener noreferrer">Info Batik Solo Trans ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Layanan Darurat Solo</h4>
+          <div class="footer-emergency-item">
+            <strong>Panggilan Darurat Kota Solo</strong>
+            <span>Call Center 112 (Bebas Pulsa)</span>
+          </div>
+          <div class="footer-emergency-item">
+            <strong>Polresta Surakarta</strong>
+            <span>(0271) 713033 / 110</span>
+          </div>
+          <div class="footer-emergency-item">
+            <strong>RSUD Dr. Moewardi Solo</strong>
+            <span>(0271) 634634</span>
+          </div>
+          <div class="footer-emergency-item">
+            <strong>Dinas Perhubungan Surakarta</strong>
+            <span>(0271) 717470</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p><center>&copy; 2026 Jelajah Solo - Dibuat untuk Proyek Pengembangan Web Pariwisata Indonesia.</center></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal untuk menampilkan rincian konten dan foto berukuran besar. -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-label="Detail Informasi">
+    <div class="modal-dialog-box">
+      <button class="modal-close-btn" aria-label="Tutup Modal" onclick="closeAllModals()">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Perbesar Foto">
+    <div class="modal-dialog-box lightbox-modal">
+      <button class="modal-close-btn" aria-label="Tutup Lightbox" onclick="closeAllModals()">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <img src="" alt="Perbesar Gambar" id="lightboxImg" class="lightbox-img">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Data konten dimuat lebih dulu agar tersedia saat logika aplikasi dijalankan. -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
